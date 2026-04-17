@@ -1,0 +1,223 @@
+
+<style>
+.phase-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; cursor: pointer; transition: border-color 0.15s; }
+.phase-card:hover { border-color: var(--color-border-secondary); }
+.phase-card.active { border-width: 1.5px; }
+.pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 500; margin-right: 4px; margin-bottom: 4px; }
+.task { font-size: 13px; color: var(--color-text-secondary); padding: 4px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: flex-start; gap: 8px; }
+.task:last-child { border-bottom: none; }
+.dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.metric { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+.tab { font-size: 13px; padding: 6px 14px; border-radius: 20px; cursor: pointer; color: var(--color-text-secondary); border: 0.5px solid transparent; transition: all 0.15s; }
+.tab.active { background: var(--color-background-secondary); border-color: var(--color-border-tertiary); color: var(--color-text-primary); font-weight: 500; }
+</style>
+
+<!-- Header tabs -->
+<div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;">
+  <div class="tab active" onclick="showPhase(0)">Phase 1 — MVP</div>
+  <div class="tab" onclick="showPhase(1)">Phase 2 — Intelligence</div>
+  <div class="tab" onclick="showPhase(2)">Phase 3 — Multi-lang</div>
+  <div class="tab" onclick="showPhase(3)">Phase 4 — Production</div>
+</div>
+
+<!-- Phase panels -->
+<div id="panel-0">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--color-text-info);">1</div>
+    <div>
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);">MVP — Prototype hoạt động</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Tuần 1 – 8 · 2 tháng</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;">
+      <div><div class="metric">~80%</div><div class="metric-label">độ chính xác dịch</div></div>
+      <div style="margin-left:16px;"><div class="metric">~60%</div><div class="metric-label">xưng hô đúng</div></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;">
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Python</span>
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">FastAPI</span>
+    <span class="pill" style="background:var(--color-background-success);color:var(--color-text-success);">Claude API</span>
+    <span class="pill" style="background:var(--color-background-warning);color:var(--color-text-warning);">OpenSubtitles</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">TUẦN 1–2 · Parse & align</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Parser SRT đa ngôn ngữ</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Timestamp alignment engine</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Sentence boundary detection</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">TUẦN 3–4 · Basic translation</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Tích hợp Claude / GPT-4o API</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Prompt cơ bản với context window</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Output SRT tiếng Việt</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">TUẦN 5–6 · Pronoun basic</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Rule-based gender detection</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Từ điển pronoun tiếng Việt</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Character name registry</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">TUẦN 7–8 · Eval & demo</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Bộ test 50 đoạn phim thực</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Human eval form cho reviewer</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Demo web UI đơn giản</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-1" style="display:none;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--color-background-success);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--color-text-success);">2</div>
+    <div>
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);">Character Intelligence</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Tháng 3 – 5 · 3 tháng</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;">
+      <div><div class="metric">~88%</div><div class="metric-label">xưng hô đúng</div></div>
+      <div style="margin-left:16px;"><div class="metric">~92%</div><div class="metric-label">nhất quán nhân vật</div></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;">
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Neo4j</span>
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">spaCy NER</span>
+    <span class="pill" style="background:var(--color-background-success);color:var(--color-text-success);">TMDB API</span>
+    <span class="pill" style="background:var(--color-background-warning);color:var(--color-text-warning);">Speaker Diarization</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Character Graph Builder</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>NER — tên nhân vật từ subtitle</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Relationship inference (gia đình, nghề nghiệp…)</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Age/gender estimation từ context</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Graph DB lưu trữ Neo4j</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Pronoun Logic Engine</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Mapping quan hệ → xưng hô</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Xử lý thay đổi cảm xúc (giận → mày/tao)</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Formal vs informal switching</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Regional dialect options</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Context Analyzer</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Scene boundary detection</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Emotion classification per line</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Power dynamic analysis</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Consistency Layer</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Film-wide pronoun memory</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Terminology consistency check</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Human correction feedback loop</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-2" style="display:none;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--color-background-warning);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--color-text-warning);">3</div>
+    <div>
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);">Multi-language Cross-reference</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Tháng 6 – 8 · 3 tháng</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;">
+      <div><div class="metric">+15%</div><div class="metric-label">độ chính xác xưng hô</div></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;">
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Japanese NLP</span>
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Korean NLP</span>
+    <span class="pill" style="background:var(--color-background-success);color:var(--color-text-success);">French tu/vous</span>
+    <span class="pill" style="background:var(--color-background-warning);color:var(--color-text-warning);">Signal fusion</span>
+  </div>
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px;">
+    <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;">Tại sao multi-language là điểm mấu chốt?</div>
+    <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;">Tiếng Nhật đã encode kính ngữ (敬語) → biết ngay A kính trọng B. Tiếng Hàn có 7 cấp độ lịch sự → biết quan hệ tuổi tác, địa vị. Tiếng Pháp có tu/vous → biết thân mật hay trang trọng. AI có thể đọc tín hiệu từ cả 3 ngôn ngữ này để đưa ra quyết định xưng hô tiếng Việt chính xác hơn.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Language Signal Extractor</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>JP: extract keigo level (丁寧語/尊敬語/謙譲語)</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>KO: extract speech level (해요체/합쇼체…)</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>FR: detect tu vs vous usage</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Signal Fusion Layer</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Weighted voting across languages</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Conflict resolution khi tín hiệu mâu thuẫn</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Confidence score cho mỗi lựa chọn</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Training Data Pipeline</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Thu thập 500K+ subtitle pairs</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Annotation pronoun labels</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Quality filtering pipeline</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Evaluation Framework</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Pronoun accuracy benchmark</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>A/B test vs Google Translate</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Native speaker review panel</div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-3" style="display:none;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:var(--color-background-danger);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--color-text-danger);">4</div>
+    <div>
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);">Fine-tuning & Production</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Tháng 9 – 12 · 4 tháng</div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:8px;">
+      <div><div class="metric">&gt;95%</div><div class="metric-label">xưng hô tự nhiên</div></div>
+      <div style="margin-left:16px;"><div class="metric">&lt;30s</div><div class="metric-label">xử lý / tập phim</div></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;">
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Fine-tuned LLM</span>
+    <span class="pill" style="background:var(--color-background-info);color:var(--color-text-info);">Docker / K8s</span>
+    <span class="pill" style="background:var(--color-background-success);color:var(--color-text-success);">React UI</span>
+    <span class="pill" style="background:var(--color-background-danger);color:var(--color-text-danger);">Monetization</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Model Fine-tuning</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>Fine-tune LLaMA hoặc Qwen cho VI</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>LoRA adapter cho pronoun task</div>
+      <div class="task"><span class="dot" style="background:#7F77DD;"></span>RLHF từ native speaker feedback</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Infrastructure</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>API endpoint scale-out</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Batch processing queue</div>
+      <div class="task"><span class="dot" style="background:#1D9E75;"></span>Caching cho phim phổ biến</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Product UI</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Web app upload SRT → nhận VI</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Editor để chỉnh sửa xưng hô</div>
+      <div class="task"><span class="dot" style="background:#BA7517;"></span>Browser extension cho Plex/Jellyfin</div>
+    </div>
+    <div class="phase-card">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;">Hướng kinh doanh</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Freemium: miễn phí 5 tập/tháng</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>API cho nền tảng phim VN</div>
+      <div class="task"><span class="dot" style="background:#3B8BD4;"></span>Partnering với dịch vụ streaming</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPhase(n) {
+  for(let i=0;i<4;i++){
+    document.getElementById('panel-'+i).style.display = i===n?'block':'none';
+  }
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active', i===n);
+  });
+}
+</script>

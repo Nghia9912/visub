@@ -1,0 +1,108 @@
+{
+    "project_name": "ViSub AI",
+    "core_philosophy": "Hệ thống không chỉ dịch từng câu đơn lẻ mà hiểu toàn bộ ngữ cảnh bộ phim, bao gồm quan hệ nhân vật và cảm xúc để chọn đại từ xưng hô chính xác.",
+    "architecture": {
+        "inputs": [
+            "SRT tiếng Anh",
+            "SRT JP / KO / FR",
+            "Metadata phim",
+            "IMDB / TMDB API"
+        ],
+        "core_pipeline": [
+            "Multi-lang Aligner: Căn chỉnh subtitle đa ngữ",
+            "Character Graph: Sơ đồ quan hệ nhân vật",
+            "Scene Analyzer: Phân tích cảm xúc và ngữ cảnh",
+            "Vietnamese Pronoun Resolver: Chọn đại từ xưng hô phù hợp"
+        ],
+        "output_pipeline": [
+            "LLM Translator: Fine-tuned cho tiếng Việt",
+            "Consistency Checker: Nhất quán xưng hô xuyên phim",
+            "SRT Formatter: Xuất file subtitle VI"
+        ]
+    },
+    "roadmap": [
+        {
+            "phase": 1,
+            "name": "MVP — Prototype hoạt động",
+            "timeline": "Tuần 1 – 8 (2 tháng)",
+            "target_metrics": {
+                "translation_accuracy": "~80%",
+                "pronoun_accuracy": "~60%"
+            },
+            "tech_stack": [
+                "Python",
+                "FastAPI",
+                "Claude API",
+                "OpenSubtitles"
+            ],
+            "key_modules": [
+                "Parse & align",
+                "Basic translation",
+                "Pronoun basic",
+                "Eval & demo"
+            ]
+        },
+        {
+            "phase": 2,
+            "name": "Character Intelligence",
+            "timeline": "Tháng 3 – 5 (3 tháng)",
+            "target_metrics": {
+                "pronoun_accuracy": "~88%",
+                "character_consistency": "~92%"
+            },
+            "tech_stack": [
+                "Neo4j",
+                "spaCy NER",
+                "TMDB API",
+                "Speaker Diarization"
+            ],
+            "key_modules": [
+                "Character Graph Builder",
+                "Pronoun Logic Engine",
+                "Context Analyzer",
+                "Consistency Layer"
+            ]
+        },
+        {
+            "phase": 3,
+            "name": "Multi-language Cross-reference",
+            "timeline": "Tháng 6 – 8 (3 tháng)",
+            "target_metrics": {
+                "pronoun_accuracy_boost": "+15%"
+            },
+            "tech_stack": [
+                "Japanese NLP",
+                "Korean NLP",
+                "French tu/vous",
+                "Signal fusion"
+            ],
+            "key_modules": [
+                "Language Signal Extractor",
+                "Signal Fusion Layer",
+                "Training Data Pipeline",
+                "Evaluation Framework"
+            ]
+        },
+        {
+            "phase": 4,
+            "name": "Fine-tuning & Production",
+            "timeline": "Tháng 9 – 12 (4 tháng)",
+            "target_metrics": {
+                "natural_pronouns": ">95%",
+                "processing_speed": "<30s / tập phim"
+            },
+            "tech_stack": [
+                "Fine-tuned LLM",
+                "Docker / K8s",
+                "React UI",
+                "Monetization"
+            ],
+            "key_modules": [
+                "Model Fine-tuning",
+                "Infrastructure",
+                "Product UI",
+                "Business/Monetization"
+            ]
+        }
+    ]
+}

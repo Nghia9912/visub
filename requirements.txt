@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pysrt
+pydantic
+python-multipart
+langdetect
+networkx
+anthropic
+google-generativeai
+python-dotenv

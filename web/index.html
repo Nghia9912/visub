@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ViSub AI - Phase 1 MVP</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #121212; color: #fff; display: flex; flex-direction: column; align-items: center; padding: 50px; }
+        .container { background: #1e1e1e; padding: 30px; border-radius: 12px; width: 400px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        h1 { color: #bb86fc; font-size: 24px; margin-bottom: 10px; }
+        p { color: #a0a0a0; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        input[type="file"] { margin-bottom: 20px; color: #fff; }
+        button { background: #bb86fc; color: #000; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #9d4edd; color: #fff; }
+        #status { margin-top: 15px; font-size: 14px; color: #03dac6; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ViSub AI - MVP</h1>
+        <p>Tải lên mảng các file SRT tiếng Anh để dịch (Mock Context). Các từ khóa nhân vật (VD: John, Mary, Boss) sẽ tự động nhận diện và gán role vào bản dịch.</p>
+        <input type="file" id="fileInput" accept=".srt" multiple>
+        <button onclick="uploadFile()">Dịch Subtitle</button>
+        <div id="status"></div>
+    </div>
+
+    <script>
+        async function uploadFile() {
+            const files = document.getElementById('fileInput').files;
+            const status = document.getElementById('status');
+            
+            if (files.length === 0) {
+                status.innerText = "Vui lòng chọn ít nhất 1 file SRT!";
+                status.style.color = "#cf6679";
+                return;
+            }
+
+            status.innerText = "Đang xử lý...";
+            status.style.color = "#03dac6";
+
+            const formData = new FormData();
+            for (let i = 0; i < files.length; i++) {
+                formData.append("files", files[i]);
+            }
+            
+            try {
+                const response = await fetch('/api/v1/translate/srt', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    let htmlStatus = `Xử lý xong ${data.results.length} files!<br><br>`;
+
+                    data.results.forEach(res => {
+                        if (res.error) {
+                             htmlStatus += `<strong style="color: #cf6679">[LỖI] ${res.filename}: ${res.error}</strong><br><br>`;
+                        } else {
+                             htmlStatus += `<strong style="color: #bb86fc">File: ${res.filename} (Ngôn ngữ: ${res.lang.toUpperCase()})</strong><br>
+                             <pre style="text-align: left; background: #121212; padding: 10px; border-radius: 5px; font-size: 12px; overflow-x: auto;">${JSON.stringify(res.context, null, 2)}</pre><br>`;
+                             
+                             // Download
+                             const blob = new Blob([res.srt], { type: 'text/plain' });
+                             const url = window.URL.createObjectURL(blob);
+                             const a = document.createElement('a');
+                             a.style.display = 'none';
+                             a.href = url;
+                             a.download = "translated_" + res.filename;
+                             document.body.appendChild(a);
+                             a.click();
+                             window.URL.revokeObjectURL(url);
+                        }
+                    });
+                    
+                    status.innerHTML = htmlStatus;
+                } else {
+                    status.innerText = "Lỗi HTTP khi xử lý file.";
+                    status.style.color = "#cf6679";
+                }
+            } catch (error) {
+                status.innerText = "Lỗi kết nối server!";
+                status.style.color = "#cf6679";
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
